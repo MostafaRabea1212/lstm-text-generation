@@ -1,0 +1,13 @@
+# Dataset CSVs (~1.5 GB, download from Kaggle to retrain)
+DataforLstm/
+
+# Old / temporary artifacts
+LStm.zip
+lstm_textgen.weights.h5
+
+# Python & Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
