@@ -2,12 +2,11 @@
 
 Word-level text generation comparing **two Deep Learning architectures** — a **3-Layer LSTM** and a **4-Layer Feedforward Neural Network (NN)** — trained on the exact same **300,000 sentences** (~5.07 million n-gram sequences) from the [New York Times Comments dataset on Kaggle](https://www.kaggle.com/datasets/aashita/nyt-comments).
 
-Each model has its own clean, beginner-friendly notebook along with pre-trained weights and the shared tokenizer, so anyone can clone and run both notebooks immediately — **no dataset download or retraining required**.
+Both models live in a single clean, beginner-friendly notebook (`text_generation_lstm_vs_nn.ipynb`) with shared preprocessing, pre-trained weights, and the shared tokenizer, so anyone can clone and run the comparison immediately — **no dataset download or retraining required**.
 
 ## Project Files
 
-- `lstm_text_generation.ipynb` — Clean 3-Layer LSTM notebook
-- `nn_text_generation.ipynb` — Clean 4-Layer Feedforward NN notebook
+- `text_generation_lstm_vs_nn.ipynb` — Unified, simplified notebook containing shared preprocessing, 3-Layer LSTM, 4-Layer NN, and side-by-side comparison
 - `lstm_textgen_3layer.weights.h5` — Pre-trained LSTM weights (19 MB)
 - `nn_textgen.weights.h5` — Pre-trained NN weights (34 MB)
 - `lstm_tokenizer_3layer.json` — Shared tokenizer vocabulary (15,000 words)
@@ -32,30 +31,34 @@ source .venv/bin/activate   # On Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-Open either `lstm_text_generation.ipynb` or `nn_text_generation.ipynb` in Jupyter / VS Code and click **Run All**. Because the saved weights and tokenizer are already included, both notebooks load immediately and generate text without downloading the dataset.
+Open `text_generation_lstm_vs_nn.ipynb` in Jupyter / VS Code and click **Run All**. Because the saved weights and tokenizer are already included, the notebook loads both models immediately and prints the side-by-side results without downloading the dataset.
 
-## Sample Outputs
+## Sample Outputs (LSTM vs NN)
 
-### 3-Layer LSTM (`loss = 5.0979`)
 ```text
-The Problem With This Country Is That The Republicans Are Not The Only
-What A Wonderful Story Thank You For Sharing Your
-Thank You For This Article I Am Not A Fan Of The
-It Is Time To Start The War On The
-Donald Trump Is A Disgrace To
-```
+Seed: the problem with this country
+  LSTM: The Problem With This Country Is That The Republicans Are Not The Only
+  NN  : The Problem With This Country Is A Good And The President Is A
 
-### 4-Layer NN (`loss = 5.6003`)
-```text
-The Republican Party Has Been A Lot Of People Who Are
-The Problem With This Country Is A Good And The President Is A
-Thank You For This Article And The Same Thing That Is A
-Donald Trump Is A Good Thing
-New York Times And The Trump
+Seed: what a wonderful
+  LSTM: What A Wonderful Story Thank You For Sharing Your
+  NN  : What A Wonderful And The Same Thing That Is
+
+Seed: thank you for this
+  LSTM: Thank You For This Article I Am Not A Fan Of The
+  NN  : Thank You For This Article And The Same Thing That Is A
+
+Seed: it is time to
+  LSTM: It Is Time To Start The War On The
+  NN  : It Is Time To Be A Good And The
+
+Seed: donald trump
+  LSTM: Donald Trump Is A Disgrace To
+  NN  : Donald Trump Is A Good Thing
 ```
 
 ## Retraining From Scratch (Optional)
 
 1. Download the [New York Times Comments dataset](https://www.kaggle.com/datasets/aashita/nyt-comments) from Kaggle and place the `Comments*.csv` files inside `./DataforLstm/`.
-2. Delete the `.weights.h5` file (and optionally `lstm_tokenizer_3layer.json`).
-3. Run all cells in `lstm_text_generation.ipynb` or `nn_text_generation.ipynb`.
+2. Delete the `.weights.h5` files (and optionally `lstm_tokenizer_3layer.json`).
+3. Run all cells in `text_generation_lstm_vs_nn.ipynb`.
